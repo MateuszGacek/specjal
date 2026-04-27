@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #2b211c;
+  background: #fff8ee;
+  --page-bg: #fff8ee;
+  --surface: #ffffff;
+  --surface-muted: #f4e7d2;
+  --text: #2b211c;
+  --text-muted: #725f50;
+  --accent: #b8432f;
+  --accent-strong: #8f2f22;
+  --accent-warm: #c9832b;
+  --accent-calm: #69745a;
+  --border: rgba(43, 33, 28, 0.12);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark {
+  color: #fff8ee;
+  background: #181210;
+  --page-bg: #181210;
+  --surface: #211714;
+  --surface-muted: #2f211c;
+  --text: #fff8ee;
+  --text-muted: #d8c2b0;
+  --accent: #d9674d;
+  --accent-strong: #f0a060;
+  --accent-warm: #e0a746;
+  --accent-calm: #98a47e;
+  --border: rgba(255, 247, 237, 0.12);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-section {
+    animation: section-in 0.65s ease both;
+  }
+
+  .hover-lift {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes section-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

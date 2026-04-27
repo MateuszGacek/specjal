@@ -1,0 +1,1 @@
+export { mapMenuItem } from './mapper';

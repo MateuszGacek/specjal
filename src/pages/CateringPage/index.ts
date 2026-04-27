@@ -1,0 +1,1 @@
+export { CateringPage } from './CateringPage';
