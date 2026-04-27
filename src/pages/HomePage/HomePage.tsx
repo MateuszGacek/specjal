@@ -15,11 +15,12 @@ import {
 } from 'lucide-react';
 
 import { BrandMark, Button, Card, Container, Typography } from '@/shared/ui';
+import { publicAsset } from '@/shared/lib/assets';
 
 const offerItems = [
   {
     title: 'Pierogi',
-    image: '/old-site-assets/img/pics/bs-1.jpg',
+    image: 'old-site-assets/img/pics/bs-1.jpg',
     alt: 'Pierogi domowe w Bistro Specjał',
     description:
       'Ręcznie klejone, domowe, z nadzieniem jak w klasycznej polskiej kuchni.',
@@ -28,7 +29,7 @@ const offerItems = [
   },
   {
     title: 'Krokiety i gołąbki',
-    image: '/old-site-assets/img/pics/bs-3.jpg',
+    image: 'old-site-assets/img/pics/bs-3.jpg',
     alt: 'Domowe krokiety i gołąbki',
     description:
       'Proste, sycące obiady na co dzień: świeże, konkretne i bez kombinowania.',
@@ -37,7 +38,7 @@ const offerItems = [
   },
   {
     title: 'Koryta na imprezy',
-    image: '/old-site-assets/img/pics/bs-4.jpg',
+    image: 'old-site-assets/img/pics/bs-4.jpg',
     alt: 'Koryta mięsne na imprezy',
     description:
       'Zestawy mięsne na chrzciny, komunie, parapetówki i spotkania firmowe.',
@@ -46,7 +47,7 @@ const offerItems = [
   },
   {
     title: 'Catering',
-    image: '/old-site-assets/img/pics/b7.jpg',
+    image: 'old-site-assets/img/pics/b7.jpg',
     alt: 'Catering Specjał na spotkania rodzinne i firmowe',
     description: 'Obsługa większych spotkań, bankietów i wydarzeń plenerowych.',
     cta: 'Sprawdź catering',
@@ -83,25 +84,25 @@ const testimonials = [
 
 const galleryImages = [
   {
-    src: '/old-site-assets/img/pics/b3.jpg',
+    src: 'old-site-assets/img/pics/b3.jpg',
     alt: 'Domowy obiad z frytkami i surówką',
     width: 931,
     height: 678,
   },
   {
-    src: '/old-site-assets/img/pics/b4.jpg',
+    src: 'old-site-assets/img/pics/b4.jpg',
     alt: 'Świeżo przygotowany obiad domowy',
     width: 909,
     height: 678,
   },
   {
-    src: '/old-site-assets/img/pics/b5.jpg',
+    src: 'old-site-assets/img/pics/b5.jpg',
     alt: 'Danie obiadowe Bistro Specjał',
     width: 984,
     height: 678,
   },
   {
-    src: '/old-site-assets/img/pics/bs-2.jpg',
+    src: 'old-site-assets/img/pics/bs-2.jpg',
     alt: 'Mięsa i domowe dodatki',
     width: 200,
     height: 200,
@@ -143,7 +144,7 @@ export const HomePage = () => {
           className="absolute inset-0 h-full w-full object-cover"
           decoding="async"
           height={678}
-          src="/old-site-assets/img/pics/b3.jpg"
+          src={publicAsset('old-site-assets/img/pics/b3.jpg')}
           width={931}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/65 to-espresso/25" />
@@ -278,7 +279,7 @@ export const HomePage = () => {
                   decoding="async"
                   height={200}
                   loading="lazy"
-                  src={item.image}
+                  src={publicAsset(item.image)}
                   width={200}
                 />
                 <div className="grid gap-2 p-5">
@@ -301,7 +302,7 @@ export const HomePage = () => {
             className="aspect-[4/3] w-full rounded-md object-cover"
             decoding="async"
             loading="lazy"
-            src="/old-site-assets/img/pics/b7.jpg"
+            src={publicAsset('old-site-assets/img/pics/b7.jpg')}
           />
           <div className="grid gap-4">
             <Typography className="text-white" variant="h2">
@@ -407,7 +408,7 @@ export const HomePage = () => {
                   decoding="async"
                   height={image.height}
                   loading="lazy"
-                  src={image.src}
+                  src={publicAsset(image.src)}
                   width={image.width}
                 />
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/85 to-transparent p-4 text-white opacity-100">
@@ -496,7 +497,7 @@ export const HomePage = () => {
               className="max-h-[78svh] w-full rounded-3xl object-contain shadow-2xl"
               decoding="async"
               height={activeGalleryImage.height}
-              src={activeGalleryImage.src}
+              src={publicAsset(activeGalleryImage.src)}
               width={activeGalleryImage.width}
             />
             <figcaption className="mx-auto max-w-2xl rounded-full bg-white/10 px-5 py-3 text-center text-sm font-semibold text-white backdrop-blur">

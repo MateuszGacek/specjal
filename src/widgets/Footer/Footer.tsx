@@ -1,7 +1,7 @@
-import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import { BrandMark, Button, Container, Typography } from '@/shared/ui';
+import { Container, Typography } from '@/shared/ui';
 
 const footerLinks = [
   { label: 'Start', to: '/' },
@@ -21,34 +21,7 @@ export const Footer = () => {
   return (
     <footer className="relative overflow-hidden bg-espresso text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(217,103,77,0.22),transparent_32%),radial-gradient(circle_at_85%_20%,rgba(201,131,43,0.18),transparent_34%)]" />
-      <Container className="relative grid gap-10 py-12 sm:py-16">
-        <section className="grid gap-6 rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div className="grid max-w-2xl gap-3">
-            <BrandMark inverted />
-            <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
-              Domowy obiad, catering albo koryto na imprezę?
-            </h2>
-            <p className="text-base leading-7 text-white/70">
-              Najszybciej ustalimy wszystko telefonicznie: co dziś gotujemy, na kiedy przygotować
-              zamówienie i ile jedzenia będzie w sam raz.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <a href="tel:+48500365512">
-              <Button className="bg-cream text-espresso hover:bg-white" variant="secondary">
-                <Phone aria-hidden="true" size={16} />
-                Zadzwoń teraz
-              </Button>
-            </a>
-            <Link to="/menu">
-              <Button className="border-white/20 bg-white/10 text-white hover:border-white/45 hover:text-white" variant="secondary">
-                Menu
-                <ArrowRight aria-hidden="true" size={16} />
-              </Button>
-            </Link>
-          </div>
-        </section>
-
+      <Container className="relative grid gap-8 py-10 sm:py-12">
         <section className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1.1fr]">
           <div className="grid content-start gap-4">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-coral">Specjał Kuchnia Polska</p>

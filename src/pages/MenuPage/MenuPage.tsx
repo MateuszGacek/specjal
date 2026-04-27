@@ -13,6 +13,7 @@ import {
 import { Link } from 'react-router-dom';
 
 import { useMenu } from '@/features/menu/hooks';
+import { publicAsset } from '@/shared/lib/assets';
 import { Button, Card, Container, Typography } from '@/shared/ui';
 import { MenuList } from '@/widgets/MenuList';
 
@@ -81,7 +82,7 @@ export const MenuPage = () => {
           className="absolute inset-0 h-full w-full object-cover opacity-70"
           decoding="async"
           height={678}
-          src="/old-site-assets/img/pics/b4.jpg"
+          src={publicAsset('old-site-assets/img/pics/b4.jpg')}
           width={909}
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,18,16,0.94)_0%,rgba(24,18,16,0.72)_46%,rgba(24,18,16,0.24)_100%)]" />

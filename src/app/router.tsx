@@ -6,7 +6,7 @@ import { ContactPage } from '@/pages/ContactPage';
 import { HomePage } from '@/pages/HomePage';
 import { MenuPage } from '@/pages/MenuPage';
 
-export const router = createBrowserRouter([
+const routes = [
   {
     element: <AppLayout />,
     children: [
@@ -28,4 +28,9 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+];
+
+const basename =
+  import.meta.env.BASE_URL === '/' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export const router = createBrowserRouter(routes, { basename });

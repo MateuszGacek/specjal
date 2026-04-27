@@ -1,6 +1,7 @@
 import { CalendarCheck, Phone, Truck, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+import { publicAsset } from '@/shared/lib/assets';
 import { Button, Card, Container, Typography } from '@/shared/ui';
 
 const occasions = ['chrzciny', 'komunie', 'urodziny', 'spotkania firmowe', 'imprezy plenerowe'];
@@ -39,7 +40,7 @@ export const CateringPage = () => {
           className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm"
           decoding="async"
           height={300}
-          src="/old-site-assets/img/pics/b7.jpg"
+          src={publicAsset('old-site-assets/img/pics/b7.jpg')}
           width={400}
         />
       </section>
