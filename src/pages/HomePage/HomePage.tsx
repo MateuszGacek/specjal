@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CalendarCheck,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Maximize2,
   MapPin,
@@ -110,12 +112,32 @@ const galleryImages = [
 ] as const;
 
 export const HomePage = () => {
-  const [activeGalleryImage, setActiveGalleryImage] = useState<(typeof galleryImages)[number] | null>(
-    null,
-  );
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState<number | null>(null);
+  const activeGalleryImage =
+    activeGalleryIndex === null ? null : galleryImages[activeGalleryIndex];
+
+  const showPreviousGalleryImage = () => {
+    setActiveGalleryIndex((currentIndex) => {
+      if (currentIndex === null) {
+        return currentIndex;
+      }
+
+      return currentIndex === 0 ? galleryImages.length - 1 : currentIndex - 1;
+    });
+  };
+
+  const showNextGalleryImage = () => {
+    setActiveGalleryIndex((currentIndex) => {
+      if (currentIndex === null) {
+        return currentIndex;
+      }
+
+      return currentIndex === galleryImages.length - 1 ? 0 : currentIndex + 1;
+    });
+  };
 
   useEffect(() => {
-    if (!activeGalleryImage) {
+    if (activeGalleryIndex === null) {
       document.body.style.overflow = '';
       return;
     }
@@ -124,7 +146,17 @@ export const HomePage = () => {
 
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setActiveGalleryImage(null);
+        setActiveGalleryIndex(null);
+        return;
+      }
+
+      if (event.key === 'ArrowLeft') {
+        showPreviousGalleryImage();
+        return;
+      }
+
+      if (event.key === 'ArrowRight') {
+        showNextGalleryImage();
       }
     };
 
@@ -134,7 +166,7 @@ export const HomePage = () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', closeOnEscape);
     };
-  }, [activeGalleryImage]);
+  }, [activeGalleryIndex]);
 
   return (
     <div className="grid gap-0">
@@ -398,7 +430,7 @@ export const HomePage = () => {
                 aria-label={`Powiększ zdjęcie: ${image.alt}`}
                 className="hover-lift group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-ink text-left shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
                 key={image.src}
-                onClick={() => setActiveGalleryImage(image)}
+                onClick={() => setActiveGalleryIndex(index)}
                 style={{ animationDelay: `${index * 80}ms` }}
                 type="button"
               >
@@ -477,19 +509,41 @@ export const HomePage = () => {
           aria-label="Pełnoekranowy podgląd zdjęcia z galerii"
           aria-modal="true"
           className="fixed inset-0 z-50 grid place-items-center bg-ink/95 p-4 backdrop-blur-sm sm:p-6"
-          onClick={() => setActiveGalleryImage(null)}
+          onClick={() => setActiveGalleryIndex(null)}
           role="dialog"
         >
           <button
             aria-label="Zamknij podgląd zdjęcia"
             className="absolute right-4 top-4 z-10 grid size-12 place-items-center rounded-full bg-white text-ink shadow-lg transition-colors hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:top-6"
-            onClick={() => setActiveGalleryImage(null)}
+            onClick={() => setActiveGalleryIndex(null)}
             type="button"
           >
             <X aria-hidden="true" size={22} />
           </button>
+          <button
+            aria-label="Poprzednie zdjęcie"
+            className="absolute left-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-lg transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-6 sm:size-14"
+            onClick={(event) => {
+              event.stopPropagation();
+              showPreviousGalleryImage();
+            }}
+            type="button"
+          >
+            <ChevronLeft aria-hidden="true" size={26} />
+          </button>
+          <button
+            aria-label="Następne zdjęcie"
+            className="absolute right-3 top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow-lg transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:size-14"
+            onClick={(event) => {
+              event.stopPropagation();
+              showNextGalleryImage();
+            }}
+            type="button"
+          >
+            <ChevronRight aria-hidden="true" size={26} />
+          </button>
           <figure
-            className="grid max-h-[92svh] w-full max-w-6xl gap-4"
+            className="grid max-h-[92svh] w-full max-w-6xl gap-4 px-10 sm:px-16"
             onClick={(event) => event.stopPropagation()}
           >
             <img
@@ -501,7 +555,10 @@ export const HomePage = () => {
               width={activeGalleryImage.width}
             />
             <figcaption className="mx-auto max-w-2xl rounded-full bg-white/10 px-5 py-3 text-center text-sm font-semibold text-white backdrop-blur">
-              {activeGalleryImage.alt}
+              {activeGalleryImage.alt}{' '}
+              <span className="text-white/55">
+                {(activeGalleryIndex ?? 0) + 1}/{galleryImages.length}
+              </span>
             </figcaption>
           </figure>
         </div>

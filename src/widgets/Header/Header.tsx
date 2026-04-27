@@ -45,10 +45,10 @@ export const Header = () => {
           >
             <span
               aria-hidden="true"
-              className="absolute bottom-1 top-1 z-0 rounded-xl bg-clay shadow-sm transition-transform duration-300 ease-out dark:bg-coral"
+              className="absolute bottom-1 left-1 top-1 z-0 rounded-xl bg-clay shadow-sm transition-transform duration-300 ease-out dark:bg-coral"
               style={{
                 transform: `translateX(${activeIndex * 100}%)`,
-                width: `${100 / navigationItems.length}%`,
+                width: `calc((100% - 0.5rem) / ${navigationItems.length})`,
               }}
             />
             {navigationItems.map((item) => (
